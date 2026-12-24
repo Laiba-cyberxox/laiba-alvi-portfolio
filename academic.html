@@ -3,11 +3,219 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script>!function(){var d=document.documentElement;try{if(sessionStorage.getItem('portfolioPreloaderShown')==='true'||matchMedia('(prefers-reduced-motion: reduce)').matches){d.className+=' no-preloader'}else{d.className+=' first-visit'}}catch(e){d.className+=' no-preloader'}}()</script>
+
+<meta name="description" content="Academic journey of Laiba Alvi: BSc (Hons) Cybersecurity at Birmingham City University, A Levels and GCSEs." />
+<meta name="theme-color" content="#1c1c3e" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Laiba Alvi | Cyber Security" />
+<meta property="og:title" content="Academic Journey — Laiba Alvi" />
+<meta property="og:description" content="Academic journey of Laiba Alvi: BSc (Hons) Cybersecurity at Birmingham City University, A Levels and GCSEs." />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<script src="site.js" defer></script>
+
 <title>Academic Journey — Laiba Alvi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=IBM+Plex+Mono:wght@400;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css" />
+<style>
+/* ── SIMPLE INTERACTIVE ACADEMIC JOURNEY ──────────────────── */
+.journey { margin: 0 0 3.5rem; }
+.journey-intro { text-align: center; max-width: 720px; margin: 0 auto 2.4rem; }
+.journey-kicker,
+.flow-subhead {
+  display: block;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--accent-dark);
+}
+.journey-intro p { color: var(--muted); font-size: 12px; line-height: 1.8; margin-top: .55rem; }
+
+/* The route is drawn through the numbered markers. JavaScript measures their
+   positions so the same travelling line works horizontally and vertically. */
+.journey-visual { position: relative; margin: 2.1rem 0 1.35rem; isolation: isolate; }
+.journey-route { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
+.journey-route path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.journey-route-base { stroke: rgba(77, 199, 226, .22); stroke-width: 2.5; }
+.journey-route-progress {
+  stroke: #4dc7e2;
+  stroke-width: 3;
+  filter: drop-shadow(0 0 5px rgba(77, 199, 226, .9));
+  transition: none;
+}
+.journey-ready .journey-route-progress { transition: stroke-dashoffset .85s cubic-bezier(.2,.75,.2,1); }
+.journey-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.15rem; padding-top: 20px; }
+.journey-step {
+  appearance: none;
+  position: relative;
+  min-width: 0;
+  min-height: 154px;
+  padding: 1.45rem .9rem 1rem;
+  border: 1px solid rgba(77, 199, 226, .34);
+  border-radius: 4px;
+  background: #1c1c3e;
+  color: #fff;
+  text-align: center;
+  font: inherit;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(var(--lift, 0px)) scale(var(--scale, 1));
+  transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease, background .28s ease;
+}
+.journey-step:hover,
+.journey-step:focus-visible { --lift: -3px; --scale: 1.02; border-color: #4dc7e2; box-shadow: 0 12px 28px -16px rgba(77, 199, 226, .65), 0 0 18px rgba(77, 199, 226, .12); }
+.journey-step:focus-visible { outline: 2px solid #4dc7e2; outline-offset: 4px; }
+.journey-step.is-active {
+  border-color: #4dc7e2;
+  background: linear-gradient(145deg, #24244e, #1c1c3e 72%);
+  box-shadow: 0 0 26px -10px rgba(77, 199, 226, .8), inset 0 0 22px rgba(77, 199, 226, .045);
+}
+.journey-number {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(77, 199, 226, .65);
+  border-radius: 50%;
+  background: #11112b;
+  color: #4dc7e2;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  transform: translateX(-50%);
+  box-shadow: 0 0 0 5px rgba(227, 208, 208, .92);
+  transition: background .28s ease, color .28s ease, box-shadow .28s ease, transform .28s ease;
+}
+.journey-step.is-active .journey-number {
+  background: #4dc7e2;
+  color: #1c1c3e;
+  box-shadow: 0 0 0 5px rgba(227, 208, 208, .92), 0 0 18px rgba(77, 199, 226, .85);
+  transform: translateX(-50%) scale(1.08);
+}
+.journey-year { display: block; margin-bottom: .5rem; color: #4dc7e2; font-family: 'Share Tech Mono', monospace; font-size: 9px; letter-spacing: 1.7px; line-height: 1.4; }
+.journey-step-title { display: block; color: #fff; font-family: 'Orbitron', sans-serif; font-size: .8rem; line-height: 1.45; letter-spacing: .35px; }
+.journey-step-hint { display: block; margin-top: .55rem; color: rgba(255,255,255,.68); font-size: 10px; line-height: 1.5; }
+
+.journey-detail {
+  position: relative;
+  padding: 1.4rem 1.55rem 1.35rem;
+  border: 1px solid rgba(77, 199, 226, .42);
+  border-left: 3px solid #4dc7e2;
+  border-radius: 4px;
+  background: #1c1c3e;
+  color: #fff;
+  box-shadow: 0 12px 32px -22px rgba(28, 28, 62, .9), 0 0 25px -18px rgba(77, 199, 226, .8);
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity .2s ease, transform .2s ease;
+}
+.journey-detail.is-changing { opacity: .25; transform: translateY(7px); }
+.journey-detail-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem; margin-bottom: .7rem; }
+.journey-detail-count,
+.journey-detail-year { color: #4dc7e2; font-family: 'Share Tech Mono', monospace; font-size: 9px; letter-spacing: 2px; }
+.journey-detail h2 { margin: 0 0 .55rem; color: #fff; font-family: 'Orbitron', sans-serif; font-size: 1.05rem; line-height: 1.4; letter-spacing: .4px; }
+.journey-detail p { max-width: 850px; margin: 0; color: rgba(255,255,255,.82); font-size: 12px; line-height: 1.8; }
+.journey-focus { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 1rem; }
+.journey-focus span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 27px;
+  padding: 4px 9px;
+  border: 1px solid rgba(77, 199, 226, .35);
+  border-radius: 2px;
+  background: rgba(77, 199, 226, .055);
+  color: #d9f8ff;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  letter-spacing: .5px;
+}
+.journey-links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; }
+.journey-links a { color: #4dc7e2; font-family: 'Share Tech Mono', monospace; font-size: 10px; letter-spacing: 1.2px; text-decoration: none; }
+.journey-links a:hover { color: #fff; text-decoration: underline; }
+.journey-controls { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem; }
+.journey-control {
+  min-height: 40px;
+  padding: .55rem .85rem;
+  border: 1px solid rgba(77, 199, 226, .45);
+  border-radius: 3px;
+  background: #1c1c3e;
+  color: #4dc7e2;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1.1px;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.journey-control:hover:not(:disabled) { background: #4dc7e2; color: #1c1c3e; border-color: #4dc7e2; }
+.journey-control:focus-visible { outline: 2px solid #4dc7e2; outline-offset: 3px; }
+.journey-control:disabled { opacity: .35; cursor: not-allowed; }
+.journey-status { color: var(--muted); font-family: 'Share Tech Mono', monospace; font-size: 9px; letter-spacing: 1.5px; text-align: center; }
+
+/* Education boxes use the same deep navy theme as the About page. */
+.education-history { margin-top: 3rem; }
+.education-history > .flow-subhead { text-align: center; margin: 0 0 1.5rem; }
+.education-stack { display: flex; flex-direction: column; align-items: center; }
+.edu-item {
+  width: 100%;
+  max-width: 640px;
+  padding: 1.45rem 1.55rem;
+  border: 1px solid rgba(77, 199, 226, .3);
+  border-radius: 4px;
+  background: #1c1c3e;
+  color: #fff;
+  box-shadow: 0 9px 28px -22px rgba(28, 28, 62, .85);
+}
+.edu-item.current { border-color: rgba(77, 199, 226, .7); box-shadow: 0 0 28px -13px rgba(77, 199, 226, .65); }
+.edu-item h3 { color: #fff !important; }
+.edu-item p { color: rgba(255,255,255,.78) !important; }
+.edu-item .edu-label { color: #4dc7e2; font-family: 'Share Tech Mono', monospace; font-size: 9px; letter-spacing: 2px; }
+.edu-item .pill,
+.edu-item .pill-muted { border-color: rgba(77, 199, 226, .55); color: #4dc7e2; background: rgba(77, 199, 226, .05); }
+.edu-arrow { display: flex; flex-direction: column; align-items: center; }
+.edu-arrow .line { width: 2px; height: 25px; background: linear-gradient(180deg, rgba(77,199,226,.2), #4dc7e2, rgba(77,199,226,.2)); box-shadow: 0 0 7px rgba(77,199,226,.25); }
+.edu-arrow .arr { color: #4dc7e2; font-size: 1rem; }
+
+@media (max-width: 820px) {
+  .journey-steps { gap: .8rem; }
+  .journey-step { min-height: 165px; padding-left: .65rem; padding-right: .65rem; }
+  .journey-step-title { font-size: .72rem; }
+  .journey-step-hint { font-size: 9px; }
+}
+@media (max-width: 640px) {
+  .journey { margin-bottom: 2.8rem; }
+  .journey-intro { margin-bottom: 1.7rem; }
+  .journey-visual { margin: 1.2rem 0 1rem; }
+  .journey-steps { display: flex; flex-direction: column; gap: 1rem; margin-left: 42px; padding-top: 0; }
+  .journey-step {
+    width: 100%;
+    min-height: 94px;
+    padding: 1rem .9rem 1rem 1.15rem;
+    text-align: left;
+    align-items: flex-start;
+  }
+  .journey-number { top: 50%; left: -42px; transform: translateY(-50%); box-shadow: 0 0 0 4px var(--background); }
+  .journey-step.is-active .journey-number { transform: translateY(-50%) scale(1.08); }
+  .journey-step-title { font-size: .8rem; }
+  .journey-step-hint { margin-top: .35rem; font-size: 10px; }
+  .journey-detail { padding: 1.15rem 1.05rem; }
+  .journey-detail h2 { font-size: .95rem; }
+  .journey-controls { gap: .5rem; }
+  .journey-control { padding: .55rem .6rem; font-size: 9px; }
+  .journey-status { font-size: 8px; letter-spacing: .8px; }
+  .edu-item { padding: 1.2rem 1.05rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey-step, .journey-number, .journey-route-progress, .journey-detail, .journey-control { transition: none !important; }
+}
+</style>
+
+<link rel="stylesheet" href="cyber.css" />
 </head>
 <body>
 <div id="preloader">
@@ -36,7 +244,7 @@
     [ <span>L.A.</span> PORTFOLIO ]
   </a>
   <ul class="nav-links" id="navLinks">
-    <li><a href="index.html">About</a></li>
+    <li><a href="about.html">About Me</a></li>
     <li><a href="skills.html">Skills Gained</a></li>
     <li><a href="academic.html" class="active">Academic Journey</a></li>
     <li><a href="projects.html">Projects &amp; Achievements</a></li>
@@ -49,108 +257,318 @@
 <main>
   <div class="page">
     <div class="section-header">
-      <span class="section-num">// 03</span>
+      <span class="section-num">03</span>
       <h1 class="section-title">ACADEMIC JOURNEY</h1>
       <div class="section-line"></div>
     </div>
 
-    <div style="display:flex;flex-direction:column;align-items:center">
+    <section class="journey" id="learningFlow" aria-labelledby="flow-title">
+      <div class="journey-intro fade-in">
+        <span class="journey-kicker" id="flow-title">UNIVERSITY LEARNING JOURNEY</span>
+        <p>Explore the main stages of my Cyber Security degree. Select a stage or use the arrows to move through the journey.</p>
+      </div>
 
-      <div class="edu-item current fade-in">
-        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.8rem">
-          <span style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--accent)">CURRENT</span>
-          <span class="pill">Predicted: First Class Honours</span>
-        </div>
-        <h3 style="font-family:'Orbitron',sans-serif;font-size:1.1rem;color:var(--foreground);margin:0 0 0.3rem">Birmingham City University</h3>
-        <p style="color:var(--muted);font-size:13px;margin-bottom:0.6rem">BSc (Hons) Cybersecurity</p>
-        <div style="font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--muted);margin-bottom:0.6rem">MODULES</div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px">
-          <span class="tag">Computer Systems</span>
-          <span class="tag">Cyber Security Fundamentals</span>
-          <span class="tag">Applied Operating Systems</span>
-          <span class="tag">Computer Programming</span>
-          <span class="tag">Network Fundamentals &amp; Software Security</span>
-          <span class="tag">System Security Attacks and Defences</span>
+      <div class="journey-visual" id="journeyVisual">
+        <svg class="journey-route" id="journeyRoute" aria-hidden="true" focusable="false">
+          <path class="journey-route-glow" id="journeyRouteGlow"></path>
+          <path class="journey-route-base" id="journeyRouteBase"></path>
+          <path class="journey-route-progress" id="journeyRouteProgress"></path>
+          <circle class="journey-route-dot" id="journeyRouteDot" cx="0" cy="0" r="5"></circle>
+        </svg>
+        <div class="journey-steps" role="group" aria-label="Choose a stage of my academic journey">
+          <button class="journey-step is-active" type="button" data-stage="0" aria-controls="journeyDetail" aria-pressed="true">
+            <span class="journey-number" aria-hidden="true">01</span>
+            <span class="journey-year">YEAR 1 · 2024/25</span>
+            <span class="journey-step-title">Foundations</span>
+            <span class="journey-step-hint">Building core computing knowledge</span>
+          </button>
+          <button class="journey-step" type="button" data-stage="1" aria-controls="journeyDetail" aria-pressed="false">
+            <span class="journey-number" aria-hidden="true">02</span>
+            <span class="journey-year">YEAR 2 · 2025/26</span>
+            <span class="journey-step-title">Security in Practice</span>
+            <span class="journey-step-hint">Applying security techniques</span>
+          </button>
+          <button class="journey-step" type="button" data-stage="2" aria-controls="journeyDetail" aria-pressed="false">
+            <span class="journey-number" aria-hidden="true">03</span>
+            <span class="journey-year">FINAL YEAR · 2026/27</span>
+            <span class="journey-step-title">Applied AI</span>
+            <span class="journey-step-hint">Exploring AI for cyber security</span>
+          </button>
+          <button class="journey-step" type="button" data-stage="3" aria-controls="journeyDetail" aria-pressed="false">
+            <span class="journey-number" aria-hidden="true">04</span>
+            <span class="journey-year">BEYOND THE CLASSROOM</span>
+            <span class="journey-step-title">Projects &amp; Achievements</span>
+            <span class="journey-step-hint">Putting learning into practice</span>
+          </button>
         </div>
       </div>
 
-      <div class="edu-arrow"><div class="line"></div><div class="arr">&#9660;</div><div class="line"></div></div>
-
-      <div class="edu-item fade-in">
-        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.8rem">
-          <span style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--muted)"></span>
-          <span class="pill pill-muted">A, A, A</span>
+      <article class="journey-detail" id="journeyDetail" aria-live="polite" aria-atomic="true">
+        <div class="journey-detail-meta">
+          <span class="journey-detail-count" id="journeyCount">STAGE 01 / 04</span>
+          <span class="journey-detail-year" id="journeyYear">YEAR 1 · 2024/25</span>
         </div>
-        <h3 style="font-family:'Orbitron',sans-serif;font-size:1.1rem;color:var(--foreground);margin:0 0 0.3rem">Sixth Form</h3>
-        <p style="color:var(--muted);font-size:13px">A Level Biology, Chemistry and Mathematics</p>
-      </div>
-
-      <div class="edu-arrow"><div class="line"></div><div class="arr">&#9660;</div><div class="line"></div></div>
-
-      <div class="edu-item fade-in">
-        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.8rem">
-          <span style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--muted)"></span>
-          <span class="pill pill-muted">11 GCSEs at Grade 7 and above</span>
+        <div class="journey-detail-grid">
+          <div class="journey-detail-main">
+            <span class="journey-detail-label">AT THIS STAGE</span>
+            <h2 id="journeyDetailTitle">Foundations</h2>
+            <p id="journeyDescription">Built a foundation in programming, computer systems, mathematics, operating systems and networking.</p>
+          </div>
+          <aside class="journey-detail-side" aria-label="Stage highlights">
+            <span class="journey-focus-label">KEY AREAS</span>
+            <div class="journey-focus" id="journeyFocus" aria-label="Key areas">
+              <span>Programming</span><span>Computer Systems</span><span>Networking</span><span>Security Principles</span>
+            </div>
+            <div class="journey-links" id="journeyLinks" hidden></div>
+          </aside>
         </div>
-        <h3 style="font-family:'Orbitron',sans-serif;font-size:1.1rem;color:var(--foreground);margin:0 0 0.3rem">Secondary School</h3>
-        <p style="color:var(--muted);font-size:13px;margin-bottom:0.3rem">GCSEs</p>
-        <p style="color:var(--muted);font-size:12px">Including English Language, Mathematics, and Science</p>
-      </div>
+      </article>
 
-    </div>
+      <div class="journey-controls" aria-label="Journey navigation">
+        <button class="journey-control" id="journeyPrev" type="button" disabled>← PREVIOUS</button>
+        <span class="journey-status" id="journeyStatus">STAGE 1 OF 4</span>
+        <button class="journey-control" id="journeyNext" type="button">NEXT STAGE →</button>
+      </div>
+    </section>
+
+    <section class="education-history" aria-labelledby="education-title">
+      <span class="flow-subhead" id="education-title">EDUCATION HISTORY</span>
+      <div class="education-stack">
+        <article class="edu-item current fade-in">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;margin-bottom:.8rem">
+            <span class="edu-label">CURRENT</span>
+            <span class="pill">Predicted: First Class Honours</span>
+          </div>
+          <h3 style="font-family:'Orbitron',sans-serif;font-size:1.05rem;margin:0 0 .35rem">Birmingham City University</h3>
+          <p style="font-size:13px">BSc (Hons) Cybersecurity</p>
+        </article>
+
+        <div class="edu-arrow" aria-hidden="true"><div class="line"></div><div class="arr">&#9660;</div><div class="line"></div></div>
+
+        <article class="edu-item fade-in">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;margin-bottom:.8rem">
+            <span class="edu-label">SIXTH FORM</span>
+            <span class="pill pill-muted">A, A, A</span>
+          </div>
+          <h3 style="font-family:'Orbitron',sans-serif;font-size:1.05rem;margin:0 0 .35rem">A Levels</h3>
+          <p style="font-size:13px">Biology, Chemistry and Mathematics</p>
+        </article>
+
+        <div class="edu-arrow" aria-hidden="true"><div class="line"></div><div class="arr">&#9660;</div><div class="line"></div></div>
+
+        <article class="edu-item fade-in">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;margin-bottom:.8rem">
+            <span class="edu-label">SECONDARY SCHOOL</span>
+            <span class="pill pill-muted">11 GCSEs · Grade 7 and above</span>
+          </div>
+          <h3 style="font-family:'Orbitron',sans-serif;font-size:1.05rem;margin:0 0 .35rem">GCSEs</h3>
+          <p style="font-size:13px">Including English Language, Mathematics and Science</p>
+        </article>
+      </div>
+    </section>
+
   </div>
 </main>
 
 <footer class="footer">
-  <span>&copy; 2026 LAIBA ALVI // CYBER SECURITY</span>
+  <span>&copy; 2026 LAIBA ALVI | CYBER SECURITY</span>
 </footer>
 <script>
+/* Interactive four-stage academic journey. */
 (function () {
-  const preloader = document.getElementById("preloader");
-  if (!preloader) return;
+  'use strict';
+  var visual = document.getElementById('journeyVisual');
+  if (!visual) return;
 
-  // Only the first page opened in this browser tab gets the full preloader.
-  if (sessionStorage.getItem("portfolioPreloaderShown") === "true") {
-    preloader.remove();
-    return;
+  var steps = Array.prototype.slice.call(visual.querySelectorAll('.journey-step'));
+  var route = document.getElementById('journeyRoute');
+  var basePath = document.getElementById('journeyRouteBase');
+  var glowPath = document.getElementById('journeyRouteGlow');
+  var progressPath = document.getElementById('journeyRouteProgress');
+  var routeDot = document.getElementById('journeyRouteDot');
+  var detail = document.getElementById('journeyDetail');
+  var count = document.getElementById('journeyCount');
+  var year = document.getElementById('journeyYear');
+  var title = document.getElementById('journeyDetailTitle');
+  var description = document.getElementById('journeyDescription');
+  var focus = document.getElementById('journeyFocus');
+  var links = document.getElementById('journeyLinks');
+  var status = document.getElementById('journeyStatus');
+  var previous = document.getElementById('journeyPrev');
+  var next = document.getElementById('journeyNext');
+  var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var active = 0;
+  var renderToken = 0;
+  var routeLength = 0;
+  var routeStops = [];
+  var resizeFrame = 0;
+
+  var stages = [
+    {
+      year: 'YEAR 1 · 2024/25',
+      title: 'Foundations',
+      description: 'Built a foundation in programming, computer systems, mathematics, operating systems and networking.',
+      focus: ['Programming', 'Computer Systems', 'Networking', 'Security Principles']
+    },
+    {
+      year: 'YEAR 2 · 2025/26',
+      title: 'Security in Practice',
+      description: 'Applied security knowledge through network technologies, vulnerability assessment, software security and cyber security operations.',
+      focus: ['Nmap', 'OpenVAS', 'Metasploit', 'MobSF', 'MITRE ATT&CK', 'NIST CSF']
+    },
+    {
+      year: 'FINAL YEAR · 2026/27',
+      title: 'Applied AI',
+      description: 'Developing knowledge of data preparation, machine learning methods and model evaluation for cyber security.',
+      focus: ['Python', 'NumPy', 'Pandas', 'scikit-learn', 'Model Evaluation']
+    },
+    {
+      year: 'BEYOND THE CLASSROOM',
+      title: 'Projects & Achievements',
+      description: 'Putting my learning into practice through security labs, a network monitoring dashboard, a cyber resilience proposal, a CTF competition win and industry-recognised training.',
+      focus: ['Technical Projects', 'Security Labs', 'CTF Winner', 'Cisco Networking Academy'],
+      links: [
+        { label: 'VIEW PROJECTS & ACHIEVEMENTS →', href: 'projects.html' },
+        { label: 'VIEW CERTIFICATES →', href: 'certificates.html' }
+      ]
+    }
+  ];
+
+  function getPoint(el, containerRect) {
+    var r = el.getBoundingClientRect();
+    return { x: r.left + r.width / 2 - containerRect.left, y: r.top + r.height / 2 - containerRect.top };
   }
 
-  sessionStorage.setItem("portfolioPreloaderShown", "true");
+  function drawRoute() {
+    var rect = visual.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    var svgNS = 'http://www.w3.org/2000/svg';
+    route.setAttribute('viewBox', '0 0 ' + rect.width + ' ' + rect.height);
+    route.setAttribute('preserveAspectRatio', 'none');
 
-  const counter = document.getElementById("loadingPercent");
-  const access = document.getElementById("accessGranted");
-  const lines = preloader.querySelectorAll(".terminal-line");
+    routeStops = steps.map(function (step) {
+      return getPoint(step.querySelector('.journey-number'), rect);
+    });
+    var d = routeStops.map(function (p, i) { return (i ? 'L ' : 'M ') + p.x.toFixed(1) + ' ' + p.y.toFixed(1); }).join(' ');
+    glowPath.setAttribute('d', d);
+    basePath.setAttribute('d', d);
+    progressPath.setAttribute('d', d);
 
-  // Show the terminal messages immediately and keep the percentage visible.
-  lines.forEach((line, index) => {
-    if (line !== access) {
-      setTimeout(() => line.classList.add("preloader-show"), 100 + index * 180);
+    // Measure the complete path and stop the animated cyan line at the chosen stage.
+    routeLength = progressPath.getTotalLength ? progressPath.getTotalLength() : 0;
+    if (routeLength) {
+      progressPath.style.strokeDasharray = String(routeLength);
+      var travelled = active === 0 ? 0 : progressPath.getTotalLength() * (active / (steps.length - 1));
+      // getPointAtLength follows the actual route; the full path is straight in both layouts.
+      var target = progressPath.getTotalLength();
+      var targetPoint = routeStops[active];
+      var bestLength = 0;
+      var bestDistance = Infinity;
+      for (var i = 0; i <= 200; i++) {
+        var candidateLength = target * i / 200;
+        var candidate = progressPath.getPointAtLength(candidateLength);
+        var dx = candidate.x - targetPoint.x;
+        var dy = candidate.y - targetPoint.y;
+        var distance = dx * dx + dy * dy;
+        if (distance < bestDistance) { bestDistance = distance; bestLength = candidateLength; }
+      }
+      travelled = bestLength;
+      progressPath.style.strokeDashoffset = String(routeLength - travelled);
+      // Keep a small glowing marker just behind the active stage so the movement
+      // is visible in the connector rather than hidden underneath the number badge.
+      var markerOffset = 20;
+      var dotPoint = progressPath.getPointAtLength(Math.max(0, travelled - (active === 0 ? 0 : markerOffset)));
+      routeDot.setAttribute('cx', dotPoint.x.toFixed(1));
+      routeDot.setAttribute('cy', dotPoint.y.toFixed(1));
+      routeDot.style.opacity = active === 0 ? '0' : '1';
+    }
+  }
+
+  function renderStage(index, animate) {
+    active = Math.max(0, Math.min(steps.length - 1, index));
+    var thisRender = ++renderToken;
+    steps.forEach(function (step, i) {
+      var selected = i === active;
+      step.classList.toggle('is-active', selected);
+      step.setAttribute('aria-pressed', selected ? 'true' : 'false');
+      if (selected) step.setAttribute('aria-current', 'step');
+      else step.removeAttribute('aria-current');
+    });
+
+    var stage = stages[active];
+    if (animate && !reducedMotion) detail.classList.add('is-changing');
+    var update = function () {
+      if (thisRender !== renderToken) return;
+      count.textContent = 'STAGE ' + String(active + 1).padStart(2, '0') + ' / 04';
+      year.textContent = stage.year;
+      title.textContent = stage.title;
+      description.textContent = stage.description;
+      focus.replaceChildren();
+      stage.focus.forEach(function (item) {
+        var chip = document.createElement('span');
+        chip.textContent = item;
+        focus.appendChild(chip);
+      });
+      links.replaceChildren();
+      if (stage.links && stage.links.length) {
+        stage.links.forEach(function (item) {
+          var link = document.createElement('a');
+          link.href = item.href;
+          link.textContent = item.label;
+          links.appendChild(link);
+        });
+        links.hidden = false;
+      } else {
+        links.hidden = true;
+      }
+      status.textContent = 'STAGE ' + (active + 1) + ' OF ' + steps.length;
+      previous.disabled = active === 0;
+      next.disabled = active === steps.length - 1;
+      drawRoute();
+      detail.classList.remove('is-changing');
+    };
+
+    if (animate && !reducedMotion) window.setTimeout(update, 120);
+    else update();
+  }
+
+  steps.forEach(function (step, index) {
+    step.addEventListener('click', function () { renderStage(index, true); });
+    if (finePointer && !reducedMotion) {
+      var frame = 0;
+      step.addEventListener('pointermove', function (event) {
+        if (frame) return;
+        frame = window.requestAnimationFrame(function () {
+          frame = 0;
+          var r = step.getBoundingClientRect();
+          var x = (event.clientX - r.left) / r.width - .5;
+          var y = (event.clientY - r.top) / r.height - .5;
+          step.style.setProperty('--tilt-y', (x * 5).toFixed(2) + 'deg');
+          step.style.setProperty('--tilt-x', (-y * 4).toFixed(2) + 'deg');
+        });
+      });
+      step.addEventListener('pointerleave', function () {
+        step.style.setProperty('--tilt-x', '0deg');
+        step.style.setProperty('--tilt-y', '0deg');
+      });
     }
   });
 
-  let percent = 0;
+  previous.addEventListener('click', function () { if (active > 0) renderStage(active - 1, true); });
+  next.addEventListener('click', function () { if (active < steps.length - 1) renderStage(active + 1, true); });
 
-  // 0 -> 100 takes about 2 seconds.
-  const timer = setInterval(() => {
-    percent += 2;
-    if (counter) counter.textContent = percent + "%";
+  window.addEventListener('resize', function () {
+    if (resizeFrame) window.cancelAnimationFrame(resizeFrame);
+    resizeFrame = window.requestAnimationFrame(function () { resizeFrame = 0; drawRoute(); });
+  });
+  if (window.ResizeObserver) {
+    var observer = new ResizeObserver(function () { drawRoute(); });
+    observer.observe(visual);
+  }
 
-    if (percent >= 100) {
-      clearInterval(timer);
-      if (counter) counter.textContent = "100%";
-
-      // ACCESS GRANTED appears only after 100%.
-      setTimeout(() => {
-        if (access) access.classList.add("preloader-show");
-      }, 150);
-
-      // Give the user a moment to see ACCESS GRANTED, then fade out.
-      setTimeout(() => {
-        preloader.classList.add("hidden");
-        setTimeout(() => preloader.remove(), 400);
-      }, 800);
-    }
-  }, 40);
+  renderStage(0, false);
+  window.requestAnimationFrame(function () { visual.classList.add('journey-ready'); });
 })();
 </script>
 </body>

@@ -3,145 +3,24 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script>!function(){var d=document.documentElement;try{if(sessionStorage.getItem('portfolioPreloaderShown')==='true'||matchMedia('(prefers-reduced-motion: reduce)').matches){d.className+=' no-preloader'}else{d.className+=' first-visit'}}catch(e){d.className+=' no-preloader'}}()</script>
+<noscript><style>#preloader{display:none!important}</style></noscript>
+<meta name="description" content="Get in touch with Laiba Alvi, Cyber Security student at Birmingham City University." />
+<meta name="theme-color" content="#1c1c3e" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Laiba Alvi | Cyber Security" />
+<meta property="og:title" content="Let's Chat — Laiba Alvi" />
+<meta property="og:description" content="Get in touch with Laiba Alvi, Cyber Security student at Birmingham City University." />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<script src="site.js" defer></script>
+
 <title>Let's Chat — Laiba Alvi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=IBM+Plex+Mono:wght@400;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css" />
 
-<style>
-
-/* ── CONTACT FORM ── */
-
-.contact-form-wrapper {
-  margin-top: 2.5rem;
-  max-width: 600px;
-  width: 100%;
-}
-
-.contact-form-title {
-  font-family: 'Share Tech Mono', monospace;
-  color: #21203F;
-  font-size: 14px;
-  margin-bottom: 1.5rem;
-}
-
-.contact-form {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-
-.form-group label {
-  font-family: 'Share Tech Mono', monospace;
-  color: #21203F;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-/* WHITE INPUT BOXES */
-
-.form-group input,
-.form-group textarea {
-  width: 100%;
-  box-sizing: border-box;
-
-  background: #ffffff;
-  border: 1px solid #21203F;
-
-  color: #000000;
-
-  padding: 16px;
-
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 14px;
-
-  outline: none;
-
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-/* TEXT INSIDE THE BOXES */
-
-.form-group input::placeholder,
-.form-group textarea::placeholder {
-  color: #000000;
-  opacity: 1;
-}
-
-/* WHEN YOU CLICK INSIDE A BOX */
-
-.form-group input:focus,
-.form-group textarea:focus {
-  border-color: #21203F;
-
-  box-shadow:
-    0 0 0 2px rgba(33, 32, 63, 0.12);
-}
-
-/* MESSAGE BOX */
-
-.form-group textarea {
-  min-height: 140px;
-  resize: vertical;
-}
-
-/* SEND BUTTON */
-
-.contact-submit {
-  align-self: flex-start;
-
-  padding: 13px 26px;
-
-  border: 1px solid #21203F;
-  background: #21203F;
-
-  color: #ffffff;
-
-  font-family: 'Orbitron', sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.5px;
-
-  cursor: pointer;
-
-  transition:
-    background 0.2s ease,
-    color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.contact-submit:hover {
-  background: #ffffff;
-  color: #21203F;
-
-  box-shadow:
-    0 0 15px rgba(33, 32, 63, 0.15);
-}
-
-/* MOBILE */
-
-@media (max-width: 600px) {
-
-  .contact-submit {
-    width: 100%;
-  }
-
-  .form-group input,
-  .form-group textarea {
-    font-size: 13px;
-  }
-
-}
-
-</style>
+<link rel="stylesheet" href="cyber.css" />
 </head>
 <body>
 <div id="preloader">
@@ -170,7 +49,7 @@
     [ <span>L.A.</span> PORTFOLIO ]
   </a>
   <ul class="nav-links" id="navLinks">
-    <li><a href="index.html">About</a></li>
+    <li><a href="about.html">About Me</a></li>
     <li><a href="skills.html">Skills Gained</a></li>
     <li><a href="academic.html">Academic Journey</a></li>
     <li><a href="projects.html">Projects &amp; Achievements</a></li>
@@ -184,78 +63,85 @@
   <div class="page">
 
     <div class="section-header">
-      <span class="section-num">// 06</span>
+      <span class="section-num">06</span>
       <h1 class="section-title">LET'S CHAT</h1>
       <div class="section-line"></div>
     </div>
 
     <div class="fade-in">
+      <div class="contact-page-layout">
 
-      <p style="color:var(--muted);font-size:14px;line-height:1.9;margin-bottom:2rem">
-        Available and seeking valuable experience in cyber security.
-        Feel free to get in touch — I will respond promptly.
-      </p>
+        <section class="contact-info-card" aria-labelledby="contact-intro-title">
+          <div class="contact-info-kicker">GET IN TOUCH</div>
+          <h2 id="contact-intro-title">Let's start a conversation.</h2>
+          <p class="contact-info-copy">
+            I'm currently seeking valuable experience in cyber security and would love to hear
+            from people working across the field. Whether you have an opportunity, want to discuss
+            a project or simply connect professionally, feel free to send me a message.
+          </p>
 
-      <!-- FORMSPREE CONTACT FORM -->
-
-      <div class="contact-form-wrapper">
-
-        <div class="contact-form-title">
-          // SEND A MESSAGE
-        </div>
-
-        <form
-          action="https://formspree.io/f/mjyvnedq"
-          method="POST"
-          class="contact-form">
-
-          <div class="form-group">
-            <label for="name">NAME</label>
-
-            <input
-              type="text"
-              id="name"
-              name="name"
-              placeholder="Enter your name"
-              required>
+          <div class="contact-topics">
+            <h3>WHAT WE CAN TALK ABOUT</h3>
+            <ul class="contact-topic-list">
+              <li><span aria-hidden="true">→</span> Cybersecurity opportunities</li>
+              <li><span aria-hidden="true">→</span> Projects and collaboration</li>
+              <li><span aria-hidden="true">→</span> Professional networking</li>
+              <li><span aria-hidden="true">→</span> General enquiries</li>
+            </ul>
           </div>
 
-
-          <div class="form-group">
-            <label for="email">EMAIL</label>
-
-            <input
-              type="email"
-              id="email"
-              name="email"
-              placeholder="Enter your email"
-              required>
+          <div class="contact-signoff">
+            <span>LAIBA ALVI</span>
+            <span>CYBER SECURITY</span>
           </div>
+        </section>
 
+        <section class="contact-form-wrapper" aria-labelledby="contact-form-heading">
+          <div class="contact-form-kicker">SEND A MESSAGE</div>
+          <h2 class="contact-form-heading" id="contact-form-heading">I'd love to hear from you.</h2>
+          <p class="contact-form-intro">Fill in the form below and I'll get back to you as soon as I can.</p>
 
-          <div class="form-group">
-            <label for="message">MESSAGE</label>
+          <form
+            action="https://formspree.io/f/mjyvnedq"
+            method="POST"
+            class="contact-form">
 
-            <textarea
-              id="message"
-              name="message"
-              placeholder="Enter your message..."
-              required></textarea>
-          </div>
+            <div class="form-group">
+              <label for="name">YOUR NAME</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                autocomplete="name"
+                placeholder="Enter your name"
+                required>
+            </div>
 
+            <div class="form-group">
+              <label for="email">EMAIL ADDRESS</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                autocomplete="email"
+                placeholder="Enter your email"
+                required>
+            </div>
 
-          <button
-            type="submit"
-            class="contact-submit">
+            <div class="form-group">
+              <label for="message">YOUR MESSAGE</label>
+              <textarea
+                id="message"
+                name="message"
+                placeholder="Tell me what you'd like to discuss..."
+                required></textarea>
+            </div>
 
-            SEND MESSAGE →
-
-          </button>
-
-        </form>
+            <button type="submit" class="contact-submit">SEND MESSAGE <span aria-hidden="true">→</span></button>
+          </form>
+        </section>
 
       </div>
-
     </div>
 
   </div>
@@ -264,56 +150,7 @@
 
 
 <footer class="footer">
-  <span>&copy; 2026 LAIBA ALVI // CYBER SECURITY</span>
+  <span>&copy; 2026 LAIBA ALVI | CYBER SECURITY</span>
 </footer>
-<script>
-(function () {
-  const preloader = document.getElementById("preloader");
-  if (!preloader) return;
-
-  // Only the first page opened in this browser tab gets the full preloader.
-  if (sessionStorage.getItem("portfolioPreloaderShown") === "true") {
-    preloader.remove();
-    return;
-  }
-
-  sessionStorage.setItem("portfolioPreloaderShown", "true");
-
-  const counter = document.getElementById("loadingPercent");
-  const access = document.getElementById("accessGranted");
-  const lines = preloader.querySelectorAll(".terminal-line");
-
-  // Show the terminal messages immediately and keep the percentage visible.
-  lines.forEach((line, index) => {
-    if (line !== access) {
-      setTimeout(() => line.classList.add("preloader-show"), 100 + index * 180);
-    }
-  });
-
-  let percent = 0;
-
-  // 0 -> 100 takes about 2 seconds.
-  const timer = setInterval(() => {
-    percent += 2;
-    if (counter) counter.textContent = percent + "%";
-
-    if (percent >= 100) {
-      clearInterval(timer);
-      if (counter) counter.textContent = "100%";
-
-      // ACCESS GRANTED appears only after 100%.
-      setTimeout(() => {
-        if (access) access.classList.add("preloader-show");
-      }, 150);
-
-      // Give the user a moment to see ACCESS GRANTED, then fade out.
-      setTimeout(() => {
-        preloader.classList.add("hidden");
-        setTimeout(() => preloader.remove(), 400);
-      }, 800);
-    }
-  }, 40);
-})();
-</script>
 </body>
 </html>

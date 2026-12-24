@@ -3,11 +3,23 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script>!function(){var d=document.documentElement;try{if(sessionStorage.getItem('portfolioPreloaderShown')==='true'||matchMedia('(prefers-reduced-motion: reduce)').matches){d.className+=' no-preloader'}else{d.className+=' first-visit'}}catch(e){d.className+=' no-preloader'}}()</script>
+<noscript><style>#preloader{display:none!important}</style></noscript>
+<meta name="description" content="Cyber security projects and achievements by Laiba Alvi, including a Flask network monitoring dashboard, security labs, digital forensics and a CTF win." />
+<meta name="theme-color" content="#1c1c3e" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Laiba Alvi | Cyber Security" />
+<meta property="og:title" content="Projects & Achievements — Laiba Alvi" />
+<meta property="og:description" content="Cyber security projects and achievements by Laiba Alvi, including a Flask network monitoring dashboard, security labs, digital forensics and a CTF win." />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<script src="site.js" defer></script>
+
 <title>Projects &amp; Achievements — Laiba Alvi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=IBM+Plex+Mono:wght@400;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="cyber.css" />
 </head>
 <body>
 <div id="preloader">
@@ -36,7 +48,7 @@
     [ <span>L.A.</span> PORTFOLIO ]
   </a>
   <ul class="nav-links" id="navLinks">
-    <li><a href="index.html">About</a></li>
+    <li><a href="about.html">About Me</a></li>
     <li><a href="skills.html">Skills Gained</a></li>
     <li><a href="academic.html">Academic Journey</a></li>
     <li><a href="projects.html" class="active">Projects &amp; Achievements</a></li>
@@ -49,22 +61,41 @@
 <main>
   <div class="page">
     <div class="section-header">
-      <span class="section-num">// 04</span>
+      <span class="section-num">04</span>
       <h1 class="section-title">PROJECTS &amp; ACHIEVEMENTS</h1>
       <div class="section-line"></div>
     </div>
 
 <div class="grid-2">
 
-  <!-- PROJECT 01 — LATEST -->
   <article class="card project-card fade-in">
     <span class="proj-num">01</span>
+    <div class="proj-cat"><span class="pill">Competition Achievement</span></div>
+
+    <h2 class="proj-title">Capture the Flag (CTF) Challenge Winner</h2>
+
+    <p class="proj-desc">
+      Won a Capture the Flag (CTF) challenge, demonstrating analytical thinking,
+      teamwork and problem-solving while working through security-focused tasks
+      under time pressure.
+    </p>
+
+    <div class="proj-tags">
+      <span class="tag">CTF</span>
+      <span class="tag">Cybersecurity</span>
+      <span class="tag">Problem Solving</span>
+      <span class="tag">Teamwork</span>
+      <span class="tag">Analytical Thinking</span>
+    </div>
+  </article>
+
+  <article class="card project-card fade-in">
+    <span class="proj-num">02</span>
     <div class="proj-cat"><span class="pill">Home Cybersecurity Project</span></div>
 
     <h2 class="proj-title">Network Security Monitoring Dashboard</h2>
 
     <p class="proj-desc">
-      <p class="proj-desc">
         Developed a Flask-based network security monitoring dashboard as an independent
         home project to discover devices connected to a local network and assess
         potential vulnerabilities. Used Metasploitable 2 as a controlled vulnerable
@@ -72,7 +103,6 @@
         Vulnerability Database (NVD), including CVE identifiers and CVSS severity
         information.
       </p>
-    </p>
 
     <div class="proj-tags">
       <span class="tag">Python</span>
@@ -88,10 +118,68 @@
     </div>
   </article>
 
-
-  <!-- PROJECT 02 -->
   <article class="card project-card fade-in">
-    <span class="proj-num">02</span>
+    <span class="proj-num">03</span>
+    <div class="proj-cat"><span class="pill">Group Project</span></div>
+
+    <h2 class="proj-title">Cyber Resilience Proposal</h2>
+
+    <p class="proj-desc">
+      Contributed to a group cyber resilience proposal for a transport and passenger services organisation. Analysed threats in the organisation’s operating context, prioritised risks by likelihood and business impact, mapped adversary behaviour with MITRE ATT&amp;CK and presented prevention, detection, response and recovery recommendations to a non-technical management audience.
+    </p>
+
+    <div class="proj-tags">
+      <span class="tag">MITRE ATT&amp;CK</span>
+      <span class="tag">Threat Analysis</span>
+      <span class="tag">Risk Prioritisation</span>
+      <span class="tag">Cyber Resilience</span>
+      <span class="tag">Presentation Skills</span>
+    </div>
+  </article>
+
+  <article class="card project-card fade-in">
+    <span class="proj-num">04</span>
+    <div class="proj-cat"><span class="pill">Software Security</span></div>
+
+    <h2 class="proj-title">Mobile Application Security Analysis</h2>
+
+    <p class="proj-desc">
+      Scanned and critically evaluated healthcare mobile applications with MobSF, reviewing dangerous permissions and trackers. Researched real-world vulnerabilities in the NIST National Vulnerability Database, interpreted CVSS severity against confidentiality, integrity and availability impact, and studied weaknesses such as SQL injection and buffer overflows.
+    </p>
+
+    <div class="proj-tags">
+      <span class="tag">MobSF</span>
+      <span class="tag">Android Security</span>
+      <span class="tag">NIST NVD</span>
+      <span class="tag">CVE</span>
+      <span class="tag">CVSS</span>
+      <span class="tag">SQL Injection</span>
+      <span class="tag">Buffer Overflow</span>
+    </div>
+  </article>
+
+  <article class="card project-card fade-in">
+    <span class="proj-num">05</span>
+    <div class="proj-cat"><span class="pill">Applied AI</span></div>
+
+    <h2 class="proj-title">Machine Learning for Cyber Security</h2>
+
+    <p class="proj-desc">
+      Worked through the machine-learning workflow in Python for security problems such as network anomaly and email threat detection: preparing data with NumPy and Pandas, training models with scikit-learn and evaluating them with confusion matrices, precision, recall and F1. Studied how class imbalance can make accuracy misleading and why false positives and false negatives carry different costs in security.
+    </p>
+
+    <div class="proj-tags">
+      <span class="tag">Python</span>
+      <span class="tag">NumPy</span>
+      <span class="tag">Pandas</span>
+      <span class="tag">scikit-learn</span>
+      <span class="tag">Model Evaluation</span>
+      <span class="tag">Class Imbalance</span>
+    </div>
+  </article>
+
+  <article class="card project-card fade-in">
+    <span class="proj-num">06</span>
     <div class="proj-cat"><span class="pill">Full-Stack Application</span></div>
 
     <h2 class="proj-title">Hospital Management System</h2>
@@ -108,10 +196,8 @@
     </div>
   </article>
 
-
-  <!-- PROJECT 03 -->
   <article class="card project-card fade-in">
-    <span class="proj-num">03</span>
+    <span class="proj-num">07</span>
     <div class="proj-cat"><span class="pill">Network Engineering</span></div>
 
     <h2 class="proj-title">Small LAN Configuration</h2>
@@ -129,10 +215,8 @@
     </div>
   </article>
 
-
-  <!-- PROJECT 04 -->
   <article class="card project-card fade-in">
-    <span class="proj-num">04</span>
+    <span class="proj-num">08</span>
     <div class="proj-cat"><span class="pill">Security Labs</span></div>
 
     <h2 class="proj-title">Cyber Security Labs</h2>
@@ -140,7 +224,7 @@
     <p class="proj-desc">
       Gained hands-on experience using virtual machines involving Kali Linux
       and OWASP. Used vulnerability scanning and exploitation tools such as
-      Nmap, OpenVAS and Metasploit.
+      Nmap, OpenVAS and Metasploit. Interpreted findings against the Cyber Kill Chain and mapped remediation recommendations to CIS Controls and the NIST Cybersecurity Framework.
     </p>
 
     <div class="proj-tags">
@@ -149,13 +233,14 @@
       <span class="tag">Nmap</span>
       <span class="tag">OpenVAS</span>
       <span class="tag">Metasploit</span>
+      <span class="tag">Cyber Kill Chain</span>
+      <span class="tag">CIS Controls</span>
+      <span class="tag">NIST CSF</span>
     </div>
   </article>
 
-
-  <!-- PROJECT 05 -->
   <article class="card project-card fade-in">
-    <span class="proj-num">05</span>
+    <span class="proj-num">09</span>
     <div class="proj-cat"><span class="pill">Network Analysis</span></div>
 
     <h2 class="proj-title">Network Scanning and Traffic Analysis</h2>
@@ -175,10 +260,8 @@
     </div>
   </article>
 
-
-  <!-- PROJECT 06 -->
   <article class="card project-card fade-in">
-    <span class="proj-num">06</span>
+    <span class="proj-num">10</span>
     <div class="proj-cat"><span class="pill">Hackathon</span></div>
 
     <h2 class="proj-title">Unihack x Innovation Fest Hackathon</h2>
@@ -197,10 +280,8 @@
     </div>
   </article>
 
-
-  <!-- PROJECT 07 -->
   <article class="card project-card fade-in">
-    <span class="proj-num">07</span>
+    <span class="proj-num">11</span>
     <div class="proj-cat"><span class="pill">Digital Forensics</span></div>
 
     <h2 class="proj-title">
@@ -228,57 +309,8 @@
 </main>
 
 <footer class="footer">
-  <span>&copy; 2026 LAIBA ALVI // CYBER SECURITY</span>
+  <span>&copy; 2026 LAIBA ALVI | CYBER SECURITY</span>
 </footer>
 
-<script>
-(function () {
-  const preloader = document.getElementById("preloader");
-  if (!preloader) return;
-
-  // Only the first page opened in this browser tab gets the full preloader.
-  if (sessionStorage.getItem("portfolioPreloaderShown") === "true") {
-    preloader.remove();
-    return;
-  }
-
-  sessionStorage.setItem("portfolioPreloaderShown", "true");
-
-  const counter = document.getElementById("loadingPercent");
-  const access = document.getElementById("accessGranted");
-  const lines = preloader.querySelectorAll(".terminal-line");
-
-  // Show the terminal messages immediately and keep the percentage visible.
-  lines.forEach((line, index) => {
-    if (line !== access) {
-      setTimeout(() => line.classList.add("preloader-show"), 100 + index * 180);
-    }
-  });
-
-  let percent = 0;
-
-  // 0 -> 100 takes about 2 seconds.
-  const timer = setInterval(() => {
-    percent += 2;
-    if (counter) counter.textContent = percent + "%";
-
-    if (percent >= 100) {
-      clearInterval(timer);
-      if (counter) counter.textContent = "100%";
-
-      // ACCESS GRANTED appears only after 100%.
-      setTimeout(() => {
-        if (access) access.classList.add("preloader-show");
-      }, 150);
-
-      // Give the user a moment to see ACCESS GRANTED, then fade out.
-      setTimeout(() => {
-        preloader.classList.add("hidden");
-        setTimeout(() => preloader.remove(), 400);
-      }, 800);
-    }
-  }, 40);
-})();
-</script>
 </body>
 </html>

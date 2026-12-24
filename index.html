@@ -3,16 +3,57 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>About — Laiba Alvi</title>
+<script>!function(){var d=document.documentElement;try{if(sessionStorage.getItem('portfolioPreloaderShown')==='true'||matchMedia('(prefers-reduced-motion: reduce)').matches){d.className+=' no-preloader'}else{d.className+=' first-visit'}}catch(e){d.className+=' no-preloader'}}()</script>
+<noscript><style>#preloader{display:none!important}</style></noscript>
+<meta name="description" content="Laiba Alvi, Cyber Security undergraduate at Birmingham City University. Network security, digital forensics and ethical hacking projects, certificates and experience." />
+<meta name="theme-color" content="#1c1c3e" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Laiba Alvi | Cyber Security" />
+<meta property="og:title" content="Laiba Alvi — Cyber Security Portfolio" />
+<meta property="og:description" content="Laiba Alvi, Cyber Security undergraduate at Birmingham City University. Network security, digital forensics and ethical hacking projects, certificates and experience." />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<script src="site.js" defer></script>
+
+<title>Laiba Alvi — Cyber Security Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=IBM+Plex+Mono:wght@400;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css"/>
 <style>
-
+/* Link from the homepage to the About Me page. */
+.scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.35rem;
+  color: var(--accent-dark);
+  text-decoration: none;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  transition: color 0.2s ease;
+}
+.scroll-cue:hover,
+.scroll-cue:focus-visible {
+  color: var(--primary);
+}
+.scroll-cue-arrow {
+  display: inline-block;
+  font-size: 22px;
+  line-height: 1;
+  animation: scrollCueBounce 1.35s ease-in-out infinite;
+}
+@keyframes scrollCueBounce {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(5px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue-arrow { animation: none; }
+}
 </style>
+<link rel="stylesheet" href="cyber.css" />
 </head>
-<body>
+<body class="home">
 <div id="preloader">
   <div class="terminal-loader">
     <div class="terminal-logo">
@@ -35,7 +76,7 @@
     [ <span>L.A.</span> PORTFOLIO ]
   </a>
   <ul class="nav-links" id="navLinks">
-    <li><a href="index.html" class="active">About</a></li>
+    <li><a href="about.html">About Me</a></li>
     <li><a href="skills.html">Skills Gained</a></li>
     <li><a href="academic.html">Academic Journey</a></li>
     <li><a href="projects.html">Projects &amp; Achievements</a></li>
@@ -49,24 +90,29 @@
   <section class="hero" id="hero">
     <div class="hero-grid"></div>
     <div class="hero-glow" id="heroGlow" style="left:20%;top:30%"></div>
+    <canvas id="heroNet" class="hero-net" aria-hidden="true"></canvas>
 
     <div class="hero-content" id="heroContent">
-      <div class="hero-eyebrow fade-in">// Welcome to my portfolio</div>
+      <div class="hero-eyebrow fade-in">Welcome to my portfolio</div>
       <h1 class="hero-name fade-in delay-1">
         <span class="accent">LAIBA</span><br>
         <span class="stroke">ALVI</span>
       </h1>
-      <div class="hero-title fade-in delay-2"><span id="typed"></span><span class="cursor"></span></div>
+      <div class="hero-title fade-in delay-2"><span id="typed">Cyber Security Student</span><span class="cursor"></span></div>
       <p class="hero-bio fade-in delay-3">Cyber Security undergraduate at Birmingham City University, on track for a First Class Honours. Thinking like an attacker. Building like a defender. Bridging both worlds.</p>
       <div class="hero-actions fade-in delay-4">
         <a href="projects.html" class="btn btn-primary">View Projects &rarr;</a>
         <a href="certificates.html" class="btn btn-primary">View Certificates &rarr;</a>
         <a href="contact.html" class="btn btn-ghost">Get in Touch</a>
       </div>
+      <a class="scroll-cue" href="about.html" aria-label="Read more about me on the About Me page">
+        <span>READ MY STORY</span>
+        <span class="scroll-cue-arrow" aria-hidden="true">→</span>
+      </a>
     </div>
 
     <!-- Animated terminal -->
-    <div class="hero-terminal fade-in" style="animation-delay:0.8s">
+    <div class="hero-terminal">
       <div class="terminal-bar">
         <div class="t-dot r"></div>
         <div class="t-dot y"></div>
@@ -79,61 +125,11 @@
 </main>
 
 <footer class="footer">
-  <span>&copy; 2026 LAIBA ALVI // CYBER SECURITY</span>
+  <span>&copy; 2026 LAIBA ALVI | CYBER SECURITY</span>
 </footer>
 
 <script>
-(function () {
-  const preloader = document.getElementById("preloader");
-  if (!preloader) return;
-
-  // Only the first page opened in this browser tab gets the full preloader.
-  if (sessionStorage.getItem("portfolioPreloaderShown") === "true") {
-    preloader.remove();
-    return;
-  }
-
-  sessionStorage.setItem("portfolioPreloaderShown", "true");
-
-  const counter = document.getElementById("loadingPercent");
-  const access = document.getElementById("accessGranted");
-  const lines = preloader.querySelectorAll(".terminal-line");
-
-  // Show the terminal messages immediately and keep the percentage visible.
-  lines.forEach((line, index) => {
-    if (line !== access) {
-      setTimeout(() => line.classList.add("preloader-show"), 100 + index * 180);
-    }
-  });
-
-  let percent = 0;
-
-  // 0 -> 100 takes about 2 seconds.
-  const timer = setInterval(() => {
-    percent += 2;
-    if (counter) counter.textContent = percent + "%";
-
-    if (percent >= 100) {
-      clearInterval(timer);
-      if (counter) counter.textContent = "100%";
-
-      // ACCESS GRANTED appears only after 100%.
-      setTimeout(() => {
-        if (access) access.classList.add("preloader-show");
-      }, 150);
-
-      // Give the user a moment to see ACCESS GRANTED, then fade out.
-      setTimeout(() => {
-        preloader.classList.add("hidden");
-        setTimeout(() => preloader.remove(), 400);
-      }, 800);
-    }
-  }, 40);
-})();
-</script>
-
-<script>
-/* ── ABOUT PAGE MOVING TERMINAL ── */
+/* ── HOMEPAGE MOVING TERMINAL ── */
 (function () {
   const terminal = document.getElementById("terminalBody");
   if (!terminal) return;
@@ -141,7 +137,7 @@
   const sequence = [
     {
       command: "whoami",
-      output: [{ text: "LAIBA_ALVI // cyber-security-student", cls: "t-out" }]
+      output: [{ text: "LAIBA ALVI | CYBER SECURITY STUDENT", cls: "t-out" }]
     },
     {
       command: "certifications --list",
@@ -233,85 +229,3 @@
 
 </body>
 </html>
-
-<style>
-/* About terminal is functional and visible on desktop + mobile */
-.hero-terminal {
-  display: block;
-}
-
-@media (min-width: 1100px) {
-  .hero-terminal {
-    display: block;
-  }
-}
-
-@media (max-width: 1099px) {
-  .hero-terminal {
-    position: relative;
-    right: auto;
-    top: auto;
-    transform: none;
-    width: min(100%, 560px);
-    margin: 32px auto 0;
-    order: 3;
-  }
-
-  .terminal-body {
-    min-height: 250px;
-    max-height: 320px;
-    overflow: hidden;
-  }
-}
-
-@media (max-width: 768px) {
-  .hero-terminal {
-    width: 100%;
-    margin-top: 28px;
-    font-size: 10px;
-  }
-
-  .terminal-body {
-    padding: 12px;
-    line-height: 1.75;
-    min-height: 220px;
-    max-height: 270px;
-  }
-
-  .hero {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .hero-content {
-    order: 1;
-  }
-
-  .hero-terminal {
-    order: 2;
-  }
-}
-
-.terminal-command-line {
-  white-space: pre-wrap;
-  word-break: break-word;
-}
-
-.terminal-cursor {
-  display: inline-block;
-  width: 12px;
-  height: 16px;
-  background: var(--accent-dark);
-  vertical-align: -3px;
-  animation: terminalBlink .8s steps(1, end) infinite;
-}
-
-.terminal-reset {
-  opacity: .35;
-  transition: opacity .2s ease;
-}
-
-@keyframes terminalBlink {
-  50% { opacity: 0; }
-}
-</style>
